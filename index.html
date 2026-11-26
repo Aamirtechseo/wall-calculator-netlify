@@ -6,6 +6,14 @@
 <title>Wall Stud Calculator: Count 2x4 and 2x6 Framing Studs</title>
 <meta name="description" content="Count framing studs for any wall with this mini wall stud calculator demo, then run the full takeoff with drywall, screws and costs on the main site.">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many studs do I need for a 16 ft wall?","acceptedAnswer":{"@type":"Answer","text":"For a plain 16 ft wall, 8 ft high at 16 in on-center, buy 26 studs. That count includes the field studs, plates and corner studs plus 10% waste. Add four studs for every door or window in the wall."}},
+{"@type":"Question","name":"Should studs be 16 or 24 inches apart?","acceptedAnswer":{"@type":"Answer","text":"Sixteen inches on-center is the standard for load-bearing walls and the safer default for most builds. Twenty-four inch spacing uses fewer studs and is allowed for some interior and non-load-bearing walls, but the wall feels less stiff and drywall joints need more care."}},
+{"@type":"Question","name":"Why does the count include a double top plate?","acceptedAnswer":{"@type":"Answer","text":"A double top plate ties intersecting walls together and spreads the load from joists or rafters above. The calculator counts three plate runs in total: the double top plate plus a single bottom plate."}},
+{"@type":"Question","name":"How much extra lumber should I buy for waste?","acceptedAnswer":{"@type":"Answer","text":"Ten percent is a good allowance for a straight wall with few openings. Raise it to 15% when the wall has several doors and windows, or when the lumber at the yard looks mixed in quality."}}
+]}
+</script>
 </head>
 <body>
 <div class="wc-wrap">
@@ -68,6 +76,66 @@
     </div>
     <p class="wc-note" id="wc-breakdown"></p>
   </div>
+
+  <section class="wc-section">
+    <h2>How the stud count works</h2>
+    <div class="wc-cards">
+      <div class="wc-mini">
+        <h3>Field studs</h3>
+        <p>The wall length in inches is divided by the on-center spacing (16 or 24 in), then one stud is added for the end of the run. This is the basic rhythm of the frame.</p>
+      </div>
+      <div class="wc-mini">
+        <h3>Plates</h3>
+        <p>Every wall gets a single bottom plate and a double top plate, three runs of lumber in total, cut from pieces the height of the wall.</p>
+      </div>
+      <div class="wc-mini">
+        <h3>Corners and openings</h3>
+        <p>Four extra studs cover the corners, and each door or window adds four more for the king and jack studs that carry the header.</p>
+      </div>
+      <div class="wc-mini">
+        <h3>Waste allowance</h3>
+        <p>A percentage on top covers warped boards, bad cuts and the odd split stud. Ten percent is the usual allowance for a straight wall.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wc-section">
+    <h2>Studs by wall length</h2>
+    <p class="wc-note">Studs to buy for an 8 ft high wall at 16 in on-center, with no doors or windows and 10% waste included:</p>
+    <table class="wc-table">
+      <thead>
+        <tr><th>Wall length</th><th>Studs to buy</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>8 ft</td><td>16</td></tr>
+        <tr><td>10 ft</td><td>19</td></tr>
+        <tr><td>12 ft</td><td>21</td></tr>
+        <tr><td>16 ft</td><td>26</td></tr>
+        <tr><td>20 ft</td><td>31</td></tr>
+        <tr><td>24 ft</td><td>36</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wc-section">
+    <h2>Wall stud questions</h2>
+    <div class="wc-faq">
+      <h3>How many studs do I need for a 16 ft wall?</h3>
+      <p>For a plain 16 ft wall, 8 ft high at 16 in on-center, buy 26 studs. That count includes the field studs, plates and corner studs plus 10% waste. Add four studs for every door or window in the wall.</p>
+    </div>
+    <div class="wc-faq">
+      <h3>Should studs be 16 or 24 inches apart?</h3>
+      <p>Sixteen inches on-center is the standard for load-bearing walls and the safer default for most builds. Twenty-four inch spacing uses fewer studs and is allowed for some interior and non-load-bearing walls, but the wall feels less stiff and drywall joints need more care.</p>
+    </div>
+    <div class="wc-faq">
+      <h3>Why does the count include a double top plate?</h3>
+      <p>A double top plate ties intersecting walls together and spreads the load from joists or rafters above. The calculator counts three plate runs in total: the double top plate plus a single bottom plate.</p>
+    </div>
+    <div class="wc-faq">
+      <h3>How much extra lumber should I buy for waste?</h3>
+      <p>Ten percent is a good allowance for a straight wall with few openings. Raise it to 15% when the wall has several doors and windows, or when the lumber at the yard looks mixed in quality.</p>
+    </div>
+  </section>
 
   <footer class="wc-foot">
     <p>The same stud calculator also runs on GitHub Pages: <a href="https://aamirtechseo.github.io/wall-calculator/" target="_blank">aamirtechseo.github.io/wall-calculator/</a></p>
