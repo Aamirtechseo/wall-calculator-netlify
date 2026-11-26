@@ -3,145 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wall Stud Calculator: Count 2x4 and 2x6 Framing Studs</title>
 <meta name="description" content="Count framing studs for any wall with this mini wall stud calculator demo, then run the full takeoff with drywall, screws and costs on the main site.">
+<title>Wall Stud Calculator: Count 2x4 and 2x6 Framing Studs</title>
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How many studs do I need for a 16 ft wall?","acceptedAnswer":{"@type":"Answer","text":"For a plain 16 ft wall, 8 ft high at 16 in on-center, buy 26 studs. That count includes the field studs, plates and corner studs plus 10% waste. Add four studs for every door or window in the wall."}},
-{"@type":"Question","name":"Should studs be 16 or 24 inches apart?","acceptedAnswer":{"@type":"Answer","text":"Sixteen inches on-center is the standard for load-bearing walls and the safer default for most builds. Twenty-four inch spacing uses fewer studs and is allowed for some interior and non-load-bearing walls, but the wall feels less stiff and drywall joints need more care."}},
-{"@type":"Question","name":"Why does the count include a double top plate?","acceptedAnswer":{"@type":"Answer","text":"A double top plate ties intersecting walls together and spreads the load from joists or rafters above. The calculator counts three plate runs in total: the double top plate plus a single bottom plate."}},
-{"@type":"Question","name":"How much extra lumber should I buy for waste?","acceptedAnswer":{"@type":"Answer","text":"Ten percent is a good allowance for a straight wall with few openings. Raise it to 15% when the wall has several doors and windows, or when the lumber at the yard looks mixed in quality."}}
-]}
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many studs do I need for a 16 ft wall?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At 16 in on-center spacing with no openings, a 16 ft wall needs 26 studs including plates, corners and 10 percent waste. Add a door and a window and the same wall needs 35 studs, which is the default example in the calculator above." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I frame at 16 in or 24 in on-center?",
+      "acceptedAnswer": { "@type": "Answer", "text": "16 in on-center is the standard for load-bearing and exterior walls because it carries roof and floor loads safely and gives drywall solid backing. 24 in on-center is allowed for some single-story and non-load-bearing walls and uses fewer studs, but always check your local code before choosing it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the count include a double top plate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A double top plate ties intersecting walls together, spreads loads from joists and rafters that land between studs, and gives a continuous nailing surface. The calculator counts three plate pieces per wall run: one bottom plate and two top plates." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much waste should I add to a stud order?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Ten percent is a safe default for straight walls. It covers culls, split ends and cutting mistakes. Go up to 15 percent for walls with several openings or if your lumber yard tends to send warped stock." }
+    }
+  ]
+}
 </script>
 </head>
 <body>
-<div class="wc-wrap">
-  <header class="wc-head">
-    <h1>Wall Stud Calculator</h1>
-    <p>Count framing studs for a wall in seconds. Planning the whole wall build? Run the drywall side of the job, sheets, mud, tape and screws, at <a href="https://wallcalculator.app/drywall-calculator" target="_blank">https://wallcalculator.app/drywall-calculator</a></p>
-  </header>
 
-  <div class="wc-card">
-    <div class="wc-grid">
-      <label class="wc-field">
-        <span>Wall length (ft)</span>
-        <input type="number" id="wc-length" value="16" min="1" max="200">
-      </label>
-      <label class="wc-field">
-        <span>Wall height (ft)</span>
-        <input type="number" id="wc-height" value="8" min="4" max="20">
-      </label>
-      <label class="wc-field">
-        <span>Stud spacing</span>
-        <select id="wc-spacing">
-          <option value="16" selected>16 in on-center</option>
-          <option value="24">24 in on-center</option>
-        </select>
-      </label>
-      <label class="wc-field">
-        <span>Lumber size</span>
-        <select id="wc-lumber">
-          <option value="2x4" selected>2 x 4</option>
-          <option value="2x6">2 x 6</option>
-        </select>
-      </label>
-      <label class="wc-field">
-        <span>Doors</span>
-        <input type="number" id="wc-doors" value="1" min="0" max="20">
-      </label>
-      <label class="wc-field">
-        <span>Windows</span>
-        <input type="number" id="wc-windows" value="1" min="0" max="20">
-      </label>
-      <label class="wc-field wc-wide">
-        <span>Waste allowance: <strong id="wc-waste-val">10%</strong></span>
-        <input type="range" id="wc-waste" value="10" min="0" max="25" step="1">
-      </label>
-    </div>
-
-    <div class="wc-results">
-      <div class="wc-result">
-        <span class="wc-num" id="wc-studs">35</span>
-        <span class="wc-label">Studs to buy</span>
-      </div>
-      <div class="wc-result">
-        <span class="wc-num" id="wc-cost">$170</span>
-        <span class="wc-label">Est. lumber cost</span>
-      </div>
-      <div class="wc-result">
-        <span class="wc-num" id="wc-plates">6</span>
-        <span class="wc-label">Plate pieces incl.</span>
-      </div>
-    </div>
-    <p class="wc-note" id="wc-breakdown"></p>
+<nav class="wc-nav">
+  <div class="wc-inner wc-nav-in">
+    <span class="wc-logo"><img src="logo.png" alt="Wall Calculator" class="wc-logo-img"> <span class="wc-logo-tag">mini demo</span></span>
+    <span class="wc-nav-links">
+      <a href="#calculator">Calculator</a>
+      <a href="#how">How it works</a>
+      <a href="#table">Stud table</a>
+      <a href="#faq">FAQs</a>
+    </span>
   </div>
+</nav>
 
-  <section class="wc-section">
-    <h2>How the stud count works</h2>
-    <div class="wc-cards">
-      <div class="wc-mini">
-        <h3>Field studs</h3>
-        <p>The wall length in inches is divided by the on-center spacing (16 or 24 in), then one stud is added for the end of the run. This is the basic rhythm of the frame.</p>
-      </div>
-      <div class="wc-mini">
-        <h3>Plates</h3>
-        <p>Every wall gets a single bottom plate and a double top plate, three runs of lumber in total, cut from pieces the height of the wall.</p>
-      </div>
-      <div class="wc-mini">
-        <h3>Corners and openings</h3>
-        <p>Four extra studs cover the corners, and each door or window adds four more for the king and jack studs that carry the header.</p>
-      </div>
-      <div class="wc-mini">
-        <h3>Waste allowance</h3>
-        <p>A percentage on top covers warped boards, bad cuts and the odd split stud. Ten percent is the usual allowance for a straight wall.</p>
+<header class="wc-hero">
+  <div class="wc-inner">
+    <span class="wc-badge">Free framing tool</span>
+    <h1>Wall Stud Calculator</h1>
+    <p class="wc-hero-lead">Count framing studs for a wall in seconds: field studs, plates, corners and openings, plus an estimated lumber cost. This mini demo runs the same math as the full version. Planning the whole wall build? Run the drywall side of the job, sheets, mud, tape and screws, at <a href="https://wallcalculator.app/drywall-calculator" target="_blank">https://wallcalculator.app/drywall-calculator</a></p>
+    <div class="wc-chips">
+      <span class="wc-chip">16 in and 24 in spacing</span>
+      <span class="wc-chip">2x4 and 2x6 lumber</span>
+      <span class="wc-chip">Doors and windows included</span>
+      <span class="wc-chip">IRC-style takeoff</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="calculator" class="wc-main-sec">
+    <div class="wc-inner">
+      <div class="wc-card">
+        <div class="wc-grid">
+          <label class="wc-field">
+            <span>Wall length (ft)</span>
+            <input type="number" id="wc-length" value="16" min="1" max="200">
+          </label>
+          <label class="wc-field">
+            <span>Wall height (ft)</span>
+            <input type="number" id="wc-height" value="8" min="4" max="20">
+          </label>
+          <label class="wc-field">
+            <span>Stud spacing</span>
+            <select id="wc-spacing">
+              <option value="16" selected>16 in on-center</option>
+              <option value="24">24 in on-center</option>
+            </select>
+          </label>
+          <label class="wc-field">
+            <span>Lumber size</span>
+            <select id="wc-lumber">
+              <option value="2x4" selected>2 x 4</option>
+              <option value="2x6">2 x 6</option>
+            </select>
+          </label>
+          <label class="wc-field">
+            <span>Doors</span>
+            <input type="number" id="wc-doors" value="1" min="0" max="20">
+          </label>
+          <label class="wc-field">
+            <span>Windows</span>
+            <input type="number" id="wc-windows" value="1" min="0" max="20">
+          </label>
+          <label class="wc-field wc-wide">
+            <span>Waste allowance: <strong id="wc-waste-val">10%</strong></span>
+            <input type="range" id="wc-waste" value="10" min="0" max="25" step="1">
+          </label>
+        </div>
+
+        <div class="wc-results">
+          <div class="wc-result">
+            <span class="wc-num" id="wc-studs">35</span>
+            <span class="wc-label">Studs to buy</span>
+          </div>
+          <div class="wc-result">
+            <span class="wc-num" id="wc-cost">$170</span>
+            <span class="wc-label">Est. lumber cost</span>
+          </div>
+          <div class="wc-result">
+            <span class="wc-num" id="wc-plates">6</span>
+            <span class="wc-label">Plate pieces incl.</span>
+          </div>
+        </div>
+        <p class="wc-note" id="wc-breakdown"></p>
       </div>
     </div>
   </section>
 
-  <section class="wc-section">
-    <h2>Studs by wall length</h2>
-    <p class="wc-note">Studs to buy for an 8 ft high wall at 16 in on-center, with no doors or windows and 10% waste included:</p>
-    <table class="wc-table">
-      <thead>
-        <tr><th>Wall length</th><th>Studs to buy</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>8 ft</td><td>16</td></tr>
-        <tr><td>10 ft</td><td>19</td></tr>
-        <tr><td>12 ft</td><td>21</td></tr>
-        <tr><td>16 ft</td><td>26</td></tr>
-        <tr><td>20 ft</td><td>31</td></tr>
-        <tr><td>24 ft</td><td>36</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="wc-section">
-    <h2>Wall stud questions</h2>
-    <div class="wc-faq">
-      <h3>How many studs do I need for a 16 ft wall?</h3>
-      <p>For a plain 16 ft wall, 8 ft high at 16 in on-center, buy 26 studs. That count includes the field studs, plates and corner studs plus 10% waste. Add four studs for every door or window in the wall.</p>
-    </div>
-    <div class="wc-faq">
-      <h3>Should studs be 16 or 24 inches apart?</h3>
-      <p>Sixteen inches on-center is the standard for load-bearing walls and the safer default for most builds. Twenty-four inch spacing uses fewer studs and is allowed for some interior and non-load-bearing walls, but the wall feels less stiff and drywall joints need more care.</p>
-    </div>
-    <div class="wc-faq">
-      <h3>Why does the count include a double top plate?</h3>
-      <p>A double top plate ties intersecting walls together and spreads the load from joists or rafters above. The calculator counts three plate runs in total: the double top plate plus a single bottom plate.</p>
-    </div>
-    <div class="wc-faq">
-      <h3>How much extra lumber should I buy for waste?</h3>
-      <p>Ten percent is a good allowance for a straight wall with few openings. Raise it to 15% when the wall has several doors and windows, or when the lumber at the yard looks mixed in quality.</p>
+  <section id="how" class="wc-band">
+    <div class="wc-inner">
+      <h2 class="wc-h2">How the stud count works</h2>
+      <p class="wc-lead">A wall is more than the studs you see in a row. This calculator follows a standard IRC-style takeoff, so the number you get is the number you actually buy, not just the field studs.</p>
+      <div class="wc-cards">
+        <div class="wc-mini">
+          <h3>Field studs</h3>
+          <p>One stud at the start of the wall, then one at every on-center mark along its length.</p>
+        </div>
+        <div class="wc-mini">
+          <h3>Plates</h3>
+          <p>A single bottom plate plus a double top plate, cut from stock the height of the wall.</p>
+        </div>
+        <div class="wc-mini">
+          <h3>Corner studs</h3>
+          <p>Two extra studs at each corner for strength, drywall backing and a nailing surface.</p>
+        </div>
+        <div class="wc-mini">
+          <h3>Opening studs</h3>
+          <p>Four studs for every door and window: a king and a jack stud on each side of the opening.</p>
+        </div>
+        <div class="wc-mini">
+          <h3>Waste allowance</h3>
+          <p>A percentage on top for culls, split ends and cutting mistakes. Ten percent suits most straight walls.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer class="wc-foot">
+  <section id="table" class="wc-main-sec">
+    <div class="wc-inner">
+      <h2 class="wc-h2">Studs by wall length</h2>
+      <p class="wc-lead">Quick reference for an 8 ft high wall at 16 in on-center, with no doors or windows and 10 percent waste included:</p>
+      <table class="wc-table">
+        <thead>
+          <tr><th>Wall length</th><th>Field studs</th><th>Studs to buy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>8 ft</td><td>7</td><td>16</td></tr>
+          <tr><td>10 ft</td><td>9</td><td>19</td></tr>
+          <tr><td>12 ft</td><td>10</td><td>21</td></tr>
+          <tr><td>16 ft</td><td>13</td><td>26</td></tr>
+          <tr><td>20 ft</td><td>16</td><td>31</td></tr>
+          <tr><td>24 ft</td><td>19</td><td>36</td></tr>
+        </tbody>
+      </table>
+      <p class="wc-lead">Spacing matters too: the same 16 ft wall needs 13 field studs at 16 in on-center but only 9 at 24 in on-center. Wider spacing saves lumber, yet 16 in stays the standard for load-bearing and exterior walls because it carries loads safely and backs drywall properly.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="wc-band">
+    <div class="wc-inner">
+      <h2 class="wc-h2">Common questions</h2>
+      <div class="wc-faq">
+        <h3>How many studs do I need for a 16 ft wall?</h3>
+        <p>At 16 in on-center spacing with no openings, a 16 ft wall needs 26 studs including plates, corners and 10 percent waste. Add a door and a window and the same wall needs 35 studs, which is the default example in the calculator above.</p>
+        <h3>Should I frame at 16 in or 24 in on-center?</h3>
+        <p>16 in on-center is the standard for load-bearing and exterior walls because it carries roof and floor loads safely and gives drywall solid backing. 24 in on-center is allowed for some single-story and non-load-bearing walls and uses fewer studs, but always check your local code before choosing it.</p>
+        <h3>Why does the count include a double top plate?</h3>
+        <p>A double top plate ties intersecting walls together, spreads loads from joists and rafters that land between studs, and gives a continuous nailing surface. The calculator counts three plate pieces per wall run: one bottom plate and two top plates.</p>
+        <h3>How much waste should I add to a stud order?</h3>
+        <p>Ten percent is a safe default for straight walls. It covers culls, split ends and cutting mistakes. Go up to 15 percent for walls with several openings or if your lumber yard tends to send warped stock.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wc-footer">
+  <div class="wc-inner">
+    <span class="wc-logo"><img src="logo.png" alt="Wall Calculator" class="wc-logo-img"></span>
     <p>The same stud calculator also runs on GitHub Pages: <a href="https://aamirtechseo.github.io/wall-calculator/" target="_blank">aamirtechseo.github.io/wall-calculator/</a></p>
     <p class="wc-brand">Wall Calculator · Free construction calculators</p>
-  </footer>
-</div>
+  </div>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
